@@ -1,0 +1,45 @@
+{% comment %} {% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <h1>Reports</h1>
+  <div class="toolbar__actions">
+    <form method="get" class="form form--inline">
+      <input type="month" name="month" value="{{ request.GET.month }}">
+      <select name="type">
+        <option value="revenue" {% if request.GET.type == 'revenue' %}selected{% endif %}>Revenue</option>
+        <option value="attendance" {% if request.GET.type == 'attendance' %}selected{% endif %}>Attendance</option>
+        <option value="expiring" {% if request.GET.type == 'expiring' %}selected{% endif %}>Expiring memberships</option>
+      </select>
+      <button class="btn btn--ghost">Generate</button>
+    </form>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="card__title">Summary</h2>
+  <div class="grid grid--3">
+    <div class="metric"><div class="metric__label">Revenue</div><div class="metric__value">₹ {{ summary.revenue }}</div></div>
+    <div class="metric"><div class="metric__label">Attendance</div><div class="metric__value">{{ summary.attendance }}</div></div>
+    <div class="metric"><div class="metric__label">Expiring</div><div class="metric__value">{{ summary.expiring }}</div></div>
+  </div>
+
+  <h3 class="mt">Details</h3>
+  <table class="table">
+    <thead>
+      <tr><th>Date</th><th>Item</th><th>Amount</th></tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.date|date:"M d" }}</td>
+        <td>{{ row.label }}</td>
+        <td>₹ {{ row.amount }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="mute center">No data for selection.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %} {% endcomment %}

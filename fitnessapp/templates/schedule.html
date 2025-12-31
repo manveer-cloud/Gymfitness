@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Schedule{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <h1>Schedule</h1>
+  <div class="toolbar__actions">
+    <form method="get" class="form form--inline">
+      <input type="date" name="date" value="{{ request.GET.date }}">
+      <button class="btn btn--ghost">Go</button>
+    </form>
+    <a class="btn btn--primary" href="{% url 'session_create' %}">Add session</a>
+  </div>
+</section>
+
+<section class="grid grid--2">
+  {% for day in week %}
+  <div class="card">
+    <h2 class="card__title">{{ day.date|date:"D, M d" }}</h2>
+    <ul class="list">
+      {% for s in day.sessions %}
+      <li class="list__item">
+        <div class="list__title">{{ s.start|date:"H:i" }} — {{ s.end|date:"H:i" }} · {{ s.title }}</div>
+        <div class="list__meta">Trainer: {{ s.trainer.name }} • Room: {{ s.room }}</div>
+        <div class="list__actions">
+          <a class="btn btn--sm" href="{% url 'session_update' s.id %}">Edit</a>
+          <a class="btn btn--sm btn--danger" href="{% url 'session_delete' s.id %}">Delete</a>
+        </div>
+      </li>
+      {% empty %}
+      <li class="mute">No sessions.</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

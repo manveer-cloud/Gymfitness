@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<h1>Login</h1>
+{% endblock %}
+
+{% block content %}
+<section class="card card--center">
+  <h1 class="card__title">Welcome back</h1>
+  <p class="mute">Sign in to manage members, trainers, and schedules.</p>
+
+  <form method="post" class="form form--narrow">
+    {% csrf_token %}
+    <div class="form__group">
+      <label for="id_username">Username</label>
+      <input id="id_username" name="username" type="text" required>
+    </div>
+    <div class="form__group">
+      <label for="id_password">Password</label>
+      <input id="id_password" name="password" type="password" required>
+    </div>
+    <button class="btn btn--primary btn--full">Login</button>
+  </form>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+<!-- {% extends 'gym_app/base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<section class="card card--center">
+  <h1 class="card__title">Welcome back</h1>
+  <p class="mute">Sign in to manage members, trainers, and schedules.</p>
+
+  <form method="post" class="form form--narrow">
+    {% csrf_token %}
+    <div class="form__group">
+      <label for="id_username">Username</label>
+      <input id="id_username" name="username" type="text" required>
+    </div>
+    <div class="form__group">
+      <label for="id_password">Password</label>
+      <input id="id_password" name="password" type="password" required>
+    </div>
+    <button class="btn btn--primary btn--full">Login</button>
+  </form>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+{% extends "layout.html" %}
+
+{% block title %}
+<h1>Login - gym management</h1>
+
+{% endblock %}
+
+
+{% block content %}
+
+ <div class="container">
+        <h2>Login</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" required>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+        <p>Don’t have an account? <a href="{% url 'register' %}">Register here</a></p>
+    </div>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Gym Management</title> -->
+
+<!-- </head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" required>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+        <p>Don’t have an account? <a href="{% url 'register' %}">Register here</a></p>
+    </div>
+</body>
+</html> -->

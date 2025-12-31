@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<section class="card card--center">
+  <h1 class="card__title">Create account</h1>
+  <form method="post" class="form form--narrow">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn--primary btn--full">Register</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Trainers{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <h1>Trainers</h1>
+  <div class="toolbar__actions">
+    <a class="btn btn--primary" href="{% url 'trainer_create' %}">Add trainer</a>
+  </div>
+</section>
+
+<section class="card">
+  <table class="table table--hover">
+    <thead>
+      <tr><th>Name</th><th>Specialty</th><th>Phone</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for t in trainers %}
+      <tr>
+        <td>{{ t.name }}</td>
+        <td>{{ t.specialty }}</td>
+        <td>{{ t.phone }}</td>
+        <td class="table__actions">
+          <a class="btn btn--sm" href="{% url 'trainer_update' t.id %}">Edit</a>
+          <a class="btn btn--sm btn--danger" href="{% url 'trainer_delete' t.id %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="mute center">No trainers yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

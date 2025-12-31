@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<section class="toolbar">
+  <h1>Members</h1>
+  <div class="toolbar__actions">
+    <form method="get" class="form form--inline">
+      <input type="search" name="q" placeholder="Search name, phone…" value="{{ request.GET.q }}">
+      <select name="status">
+        <option value="">All</option>
+        <option value="active" {% if request.GET.status == 'active' %}selected{% endif %}>Active</option>
+        <option value="expired" {% if request.GET.status == 'expired' %}selected{% endif %}>Expired</option>
+      </select>
+      <button class="btn btn--ghost">Filter</button>
+    </form>
+    <a class="btn btn--primary" href="{% url 'member_create' %}">Add member</a>
+  </div>
+</section>
+
+<section class="card">
+  <table class="table table--hover">
+    <thead>
+      <tr>
+        <th>Name</th><th>Phone</th><th>Plan</th><th>Expires</th><th>Status</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in page_obj %}
+      <tr>
+        <td>{{ m.name }}</td>
+        <td>{{ m.phone }}</td>
+        <td>{{ m.membership_type }}</td>
+        <td>{{ m.membership_end|date:"M d, Y" }}</td>
+        <td>
+          {% if m.is_active %}<span class="badge badge--success">Active</span>
+          {% else %}<span class="badge badge--warning">Expired</span>{% endif %}
+        </td>
+        <td class="table__actions">
+          <a class="btn btn--sm" href="{% url 'member_update' m.id %}">Edit</a>
+          <a class="btn btn--sm btn--danger" href="{% url 'member_delete' m.id %}">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="mute center">No members found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% include 'partials/_pagination.html' with page_obj=page_obj %}
+</section>
+{% endblock %}

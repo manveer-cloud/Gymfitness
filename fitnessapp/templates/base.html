@@ -1,0 +1,134 @@
+{% load static %}
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Gym Management{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="{% url 'dashboard' %}" class="brand">
+        <img src="{% static 'img/logo.svg' %}" alt="Gym" class="brand__logo">
+        <span class="brand__name">GymPro</span>
+      </a>
+      <nav class="nav">
+        <a class="nav__link" href="{% url 'dashboard' %}">Dashboard</a>
+        <a class="nav__link" href="{% url 'members_list' %}">Members</a>
+        <a class="nav__link" href="{% url 'trainers_list' %}">Trainers</a>
+        <a class="nav__link" href="{% url 'schedule' %}">Schedule</a>
+        {% comment %} <a class="nav__link" href="{% url 'reports' %}">Reports</a> {% endcomment %}
+      </nav>
+      <div class="topbar__actions">
+        {% if request.user.is_authenticated %}
+          <span class="user-chip">Hi, {{ request.user.first_name|default:request.user.username }}</span>
+          <a class="btn btn--ghost" href="{% url 'logout' %}">Logout</a>
+        {% else %}
+          <a class="btn btn--primary" href="{% url 'login' %}">Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% include 'partials/_messages.html' %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© {{ now|date:"Y" }} GymPro</span>
+      <span class="mute">Built with Django</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% load static %}
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>
+      {% block title %}
+      Gym Management
+      {% endblock %}
+    </title>
+  </head>
+<body class="bg-dark">
+  <div class="container">
+    {% block content %}
+    {% endblock %}
+  </div>
+    <header class="site-header">
+        <div class="brand">IronTrack Gym</div>
+    </header>
+    <nav class="navbar navbar-expand-lg bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Link</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Dropdown
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled">Disabled</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+{% comment %} 
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <small>&copy; {{ now|default:"2025" }} IronTrack</small>
+    </footer> {% endcomment %}

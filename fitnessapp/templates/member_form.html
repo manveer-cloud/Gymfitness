@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}
+{% if form.instance.pk %}
+Edit member
+{% else %}
+Add member
+{% endif %}
+{% endblock %}
+{% block content %}
+<section class="card card--narrow">
+  <h1 class="card__title">
+    {% if form.instance.pk %}
+    Edit member
+    {% else %}
+    Add member
+    {% endif %}
+  </h1>
+
+  <form method="post" class="form">
+    {% csrf_token %}
+    <div class="form__grid">
+      <div class="form__group">
+        <label for="{{ form.name.id_for_label }}">Name</label>
+        {{ form.name }}
+      </div>
+      <div class="form__group">
+        <label for="{{ form.phone.id_for_label }}">Phone</label>
+        {{ form.phone }}
+      </div>
+      <div class="form__group">
+        <label for="{{ form.membership_type.id_for_label }}">Membership type</label>
+        {{ form.membership_type }}
+      </div>
+      <div class="form__group">
+        <label for="{{ form.membership_start.id_for_label }}">Start date</label>
+        {{ form.membership_start }}
+      </div>
+      <div class="form__group">
+        <label for="{{ form.membership_end.id_for_label }}">End date</label>
+        {{ form.membership_end }}
+      </div>
+    </div>
+
+    <div class="form__actions">
+      <a class="btn btn--ghost" href="{% url 'members_list' %}">Cancel</a>
+      <button class="btn btn--primary">Save</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
